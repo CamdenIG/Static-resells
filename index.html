@@ -29,6 +29,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:t
 @keyframes bob{50%{transform:translate3d(0,11px,0)}}
 @keyframes glitch{0%,92%,100%{transform:none}94%{transform:translate3d(-2px,1px,0)}97%{transform:translate3d(2px,-1px,0)}}
 /* promo */
+.promo span{display:inline-block}
 .promo{display:flex;justify-content:center;align-items:center;gap:12px;padding:8px 12px;background:linear-gradient(90deg,#9d4dff,#c9a2ff,#9d4dff);color:var(--ink);font:400 .8rem 'Archivo Black',sans-serif;letter-spacing:.04em}
 .promo button{background:#fff;color:var(--ink);border:0;border-radius:99px;padding:5px 14px;font:700 .8rem 'DM Sans',sans-serif;letter-spacing:0;box-shadow:0 2px 10px rgba(8,5,13,.35)}
 .codepanel{max-width:520px;margin:12px auto 0;padding:12px 14px;border:1.5px solid var(--hot);border-radius:16px;background:#150d20;text-align:center;width:calc(100% - 24px)}
@@ -88,7 +89,7 @@ body:not(.go) .hero *,body:not(.go) header{animation-play-state:paused}
 .sec.in h2::after{transform:none}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:28px}
 .stat{text-align:center;border:1px solid var(--line);border-radius:16px;padding:16px 6px;background:rgba(157,77,255,.1)}
-.stat b{font:400 2.2rem 'Archivo Black',sans-serif;color:#fff;display:inline}
+.stat b{font:400 2.2rem 'Archivo Black',sans-serif;color:#fff;display:inline-block}
 .stat i{font:400 1.2rem 'Archivo Black',sans-serif;color:var(--hot);font-style:normal}
 .stat span{display:block;font-size:.8rem;opacity:.8}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -160,7 +161,7 @@ footer{max-width:1100px;margin:0 auto;padding:40px 20px 110px;display:flex;flex-
 .track path{fill:none;stroke:#c9a2ff;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--e)}
 .track circle{fill:#e5d4ff;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .4s var(--e)}
 .dock.open .track path{stroke-dashoffset:0}.dock.open .track circle{transform:scale(1)}
-.fan .nl{position:absolute;left:50%;top:50%;width:122px;height:44px;margin:-22px 0 0 -61px;display:flex;align-items:center;gap:9px;padding:0 14px 0 6px;border-radius:99px;border:1.5px solid rgba(201,162,255,.75);background:linear-gradient(100deg,#7a2fe0,#3d1580);color:#fff;font:700 .8rem 'DM Sans',sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 0 16px rgba(157,77,255,.55);opacity:0;visibility:hidden;transform:translate3d(0,0,0) scale(.3);transition:transform .35s var(--e),opacity .2s,visibility 0s .35s}
+.fan .nl{position:absolute;left:50%;top:50%;width:122px;height:44px;margin:-22px 0 0 -61px;display:flex;align-items:center;gap:9px;padding:0 14px 0 6px;border-radius:99px;border:1.5px solid rgba(201,162,255,.75);background:linear-gradient(100deg,#7a2fe0,#3d1580);color:#fff;font:700 .8rem 'DM Sans',sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 0 16px rgba(157,77,255,.55);opacity:0;visibility:hidden;transform:translate3d(0,0,0) scale(.3);--d:calc((3 - var(--i))*45ms);transition:transform .55s var(--e) var(--d),opacity .25s calc(var(--d) + .3s),visibility 0s calc(var(--d) + .55s)}
 .fan .nl.w{background:#fff;color:var(--ink);border-color:#fff}
 .fan .nl .ic{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d9c2ff,#9d4dff)}
 .fan .nl.w .ic{background:linear-gradient(135deg,#b17bff,#7a2fe0)}
@@ -257,7 +258,7 @@ footer{max-width:1100px;margin:0 auto;padding:40px 20px 110px;display:flex;flex-
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="prog" aria-hidden="true"></div>
-<div class="promo"><span>↯ 20% OFF EVERYTHING</span><button id="rbtn">↯ Redeem code</button></div>
+<div class="promo"><span id="promoT">↯ 20% OFF EVERYTHING</span><button id="rbtn">↯ Redeem code</button></div>
 <div class="codepanel" id="cp" hidden>
   <form class="rform" id="rform"><input id="rcode" placeholder="Enter your code" aria-label="Discount code" autocomplete="off" autocapitalize="off"><button class="cta" type="submit">Apply</button></form>
   <p id="rmsg" role="status"></p><p id="rtease" class="tease"></p>
@@ -271,14 +272,14 @@ footer{max-width:1100px;margin:0 auto;padding:40px 20px 110px;display:flex;flex-
       <p>Your Favorite Items, Resells. Are here and always here. Only the good reliable things are here at StaticRe-Sells😎</p>
       <div class="tip"><b>Tip</b><span>build a simple place where customers can discover your products and place an order💯😎</span></div>
       <a class="cta mag" href="#shop">Shop the drop</a>
-      <div class="chips"><span class="chip">20% off everything</span><span class="chip">Stack your codes</span><span class="chip">Order on TikTok</span></div>
+      <div class="chips"><span class="chip" id="chipT">20% off everything</span><span class="chip">Stack your codes</span><span class="chip">Order on TikTok</span></div>
     </div>
     <div class="orbwrap"><div class="orb" id="heroorb">
       <svg class="ring" viewBox="0 0 100 100"><defs><linearGradient id="g1"><stop offset="0" stop-color="#9d4dff"/><stop offset="1" stop-color="#e5d4ff"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="none" stroke="url(#g1)" stroke-width="1.6" stroke-dasharray="120 182" stroke-linecap="round"/></svg>
       <svg class="ring b" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#9d4dff" stroke-opacity=".6" stroke-width="1" stroke-dasharray="3 5"/></svg>
       <div class="orbit"><i></i></div><div class="orbit b"><i></i></div>
       <svg class="bolt" viewBox="0 0 100 160" aria-hidden="true"><polygon points="60,0 10,90 45,90 30,160 90,60 55,60"/></svg>
-      <span class="fc a">20% OFF</span><span class="fc b">STACK CODES</span>
+      <span class="fc a" id="fcT">20% OFF</span><span class="fc b">STACK CODES</span>
     </div></div>
   </div>
 
@@ -286,7 +287,7 @@ footer{max-width:1100px;margin:0 auto;padding:40px 20px 110px;display:flex;flex-
 
   <section class="sec stats" data-rv>
     <div class="stat"><b data-to="6">0</b><span>Categories</span></div>
-    <div class="stat"><b data-to="20">0</b><i>%</i><span>Off everything</span></div>
+    <div class="stat"><b data-to="20" id="statN">0</b><i>%</i><span>Off everything</span></div>
     <div class="stat"><b data-to="3">0</b><span>Stackable codes</span></div>
   </section>
 
@@ -370,7 +371,7 @@ footer{max-width:1100px;margin:0 auto;padding:40px 20px 110px;display:flex;flex-
 const $=id=>document.getElementById(id),qa=s=>[...document.querySelectorAll(s)];
 const products=[];
 const cats=['All','Clothing','Sports','Shoes','Cologne','Glasses','Games'];
-let cart=[],cur='All',codePct=0,codeItems=0,q='',sortBy='new',onlyWish=false,wish=new Set();
+let cart=[],codes=[],cur='All',codePct=0,codeItems=0,shown=20,q='',sortBy='new',onlyWish=false,wish=new Set();
 try{wish=new Set(JSON.parse(localStorage.getItem('sr_w')||'[]'))}catch(e){}
 const money=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
 const used=new Set();
@@ -418,14 +419,14 @@ function place(){const cxo=innerWidth-18-32;YS=innerWidth<340?[-20,-76,-132,-188
 function track(){const s=$('trk');s.querySelectorAll('circle').forEach(n=>n.remove());const pt=y=>[-Math.sqrt(Math.max(0,R*R-y*y)),y],A=pt(YS[0]),B=pt(YS[3]);$('trkp').setAttribute('d','M '+(32+A[0])+' '+(32+A[1])+' A '+R+' '+R+' 0 0 1 '+(32+B[0])+' '+(32+B[1]));[0,1,2].map(i=>(YS[i]+YS[i+1])/2).forEach(y=>{const q=pt(y),c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',(32+q[0]).toFixed(1));c.setAttribute('cy',(32+q[1]).toFixed(1));c.setAttribute('r',3);s.appendChild(c)})}
 place();track();addEventListener('resize',()=>{place();track()});
 let busyT;function busy(ms){document.body.classList.add('busy');clearTimeout(busyT);busyT=setTimeout(()=>document.body.classList.remove('busy'),ms||800)}
-function setOpen(v){if(v===isOpen)return;isOpen=v;busy(700);dock.classList.toggle('open',v);orb.setAttribute('aria-expanded',v);$('hint').classList.add('off2');if(v){const r=orb.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;fanItems.forEach((el,i)=>{bolts.push({p:zig(ox,oy,ox+parseFloat(el.style.getPropertyValue('--x')),oy+parseFloat(el.style.getPropertyValue('--y'))),t:-i*45,life:420})});kick()}else hot(null)}
+function setOpen(v,quiet){if(v===isOpen)return;isOpen=v;busy(700);dock.classList.toggle('open',v);orb.setAttribute('aria-expanded',v);$('hint').classList.add('off2');if(quiet){bolts.length=0}else{const r=orb.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;fanItems.forEach((el,i)=>{const x=ox+parseFloat(el.style.getPropertyValue('--x')),y=oy+parseFloat(el.style.getPropertyValue('--y'));bolts.push({p:v?zig(ox,oy,x,y):zig(x,y,ox,oy),t:-(v?i:3-i)*45,life:420})});kick()}if(!v)hot(null)}
 function hot(el){if(hotEl===el)return;hotEl&&hotEl.classList.remove('hot');hotEl=el;el&&el.classList.add('hot')}
 orb.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:false,was:isOpen};try{orb.setPointerCapture(e.pointerId)}catch(_){}if(!isOpen)setOpen(true)});
 orb.addEventListener('pointermove',e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>14)drag.moved=true;if(!drag.moved)return;let best=null,bd=46;fanItems.forEach(el=>{const r=el.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<bd){bd=d;best=el}});hot(best)});
-orb.addEventListener('pointerup',()=>{if(!drag)return;const d=drag,h=hotEl;drag=null;if(d.moved){if(h){setOpen(false);h.click()}else setOpen(false)}else if(d.was)setOpen(false)});
+orb.addEventListener('pointerup',()=>{if(!drag)return;const d=drag,h=hotEl;drag=null;if(d.moved){if(h){setOpen(false,true);h.click()}else setOpen(false)}else if(d.was)setOpen(false)});
 orb.addEventListener('pointercancel',()=>{drag=null;hot(null)});
 orb.addEventListener('click',e=>{if(e.detail===0)setOpen(!isOpen)});
-$('fan').addEventListener('click',()=>setOpen(false));
+$('fan').addEventListener('click',()=>setOpen(false,true));
 document.addEventListener('pointerdown',e=>{if(isOpen&&!e.target.closest('#dock'))setOpen(false)});
 setTimeout(()=>$('hint').classList.add('off2'),9000);
 
@@ -458,17 +459,25 @@ function drawCart(bump){
  $('count').textContent=cart.length;const b=$('bdg');b.textContent=cart.length;b.hidden=!cart.length;
  $('items').innerHTML=cart.length?cart.map((x,k)=>`<div class="row"><div>${x.n}<br><small>${x.d}</small></div><div>${money(x.p)}<br><button data-k="${k}">Remove</button></div></div>`).join(''):'<p class="empty">Your cart is empty. Grab something from the drop.</p>';
  let tot=0;cart.forEach((x,i)=>{tot+=x.p*0.8*(i<codeItems?1-codePct:1)});
- $('total').textContent='$'+tot.toFixed(2).replace(/\.00$/,'');const ca=Math.min(codeItems,cart.length);
+ $('total').textContent='$'+tot.toFixed(2).replace(/\.00$/,'');const ca=cart.length?Math.min(codeItems,cart.length):codeItems;
  $('tl').textContent=codePct?'Total (20% + '+Math.round(codePct*100)+'% code on '+ca+' item'+(ca===1?'':'s')+')':'Total (20% off)';
 }
 $('items').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){cart.splice(k,1);drawCart()}};
 function showCart(on){busy(750);$('drawer').classList.toggle('open',on);$('scrim').classList.toggle('on',on)}
 $('open').onclick=()=>showCart(true);$('close').onclick=()=>showCart(false);$('scrim').onclick=()=>showCart(false);
-$('copyo').onclick=async()=>{const b=$('copyo');if(!cart.length){b.textContent='Cart is empty';setTimeout(()=>b.textContent='Copy my order',1400);return}const t='My order:\n'+cart.map(x=>x.n+' ('+money(x.p)+')').join('\n')+'\nTotal: '+$('total').textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied! Paste it in a DM'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy my order',1800)};
+$('copyo').onclick=async()=>{const b=$('copyo');if(!cart.length){b.textContent='Cart is empty';setTimeout(()=>b.textContent='Copy my order',1400);return}try{await navigator.clipboard.writeText(orderText());b.textContent='Copied! Paste it in a DM'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy my order',1800)};
 
+/* ---------- codes: they stack, and get spent when you order ---------- */
+function countTo(el,to){el.dataset.to=to;const from=+el.textContent||0,t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/600);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)})(t0)}
+function labels(){const t=20+Math.round(codePct*100);if(t===shown)return;shown=t;
+ $('promoT').textContent='↯ '+t+'% OFF EVERYTHING';$('chipT').textContent=t+'% off everything';$('fcT').textContent=t+'% OFF';
+ ['promoT','chipT','fcT','statN'].forEach(id=>{try{$(id).animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'})}catch(_){}});countTo($('statN'),t)}
+function syncCodes(){const act=codes.filter(c=>c.left>0);codePct=Math.min(1,act.reduce((a,c)=>a+c.p,0));codeItems=act.reduce((a,c)=>a+c.left,0);drawCart();labels()}
+function orderText(){return 'My order:\n'+cart.map(x=>x.n+' ('+money(x.p)+')').join('\n')+'\nTotal: '+$('total').textContent}
+$('checkout').addEventListener('click',()=>{if(!cart.length)return;try{navigator.clipboard.writeText(orderText()).catch(()=>{})}catch(_){}const u=Math.min(codeItems,cart.length);codes.forEach(c=>{if(c.left>0)c.left=Math.max(0,c.left-u)});cart=[];syncCodes();showCart(false);toast(u?'Order copied. Your codes were used!':'Order copied!')});
 /* ---------- redeem codes (they stack) ---------- */
 $('rbtn').onclick=()=>{const p=$('cp');p.hidden=!p.hidden;if(!p.hidden)$('rcode').focus()};
-$('rform').onsubmit=e=>{e.preventDefault();const v=$('rcode').value.trim().toLowerCase(),m=$('rmsg'),c=Object.prototype.hasOwnProperty.call(CODES,v)?CODES[v]:null;$('rtease').textContent='';m.className='';if(c&&used.has(v)){m.className='bad';m.textContent='Code already redeemed, you ain’t slick buddy oh pal!😭✌️'}else if(c){used.add(v);codePct=Math.min(1,codePct+c.p);codeItems+=c.n;m.textContent='Code applied! '+c.t+'. Your codes now give '+Math.round(codePct*100)+'% off on '+codeItems+' item'+(codeItems>1?'s':'')+'.';drawCart()}else if(isBad(v)){m.textContent='Hey! That’s not a code, and it’s also not a good word. Stop it!'}else{m.textContent='That code doesn’t work. Check the spelling and try again.';$('rtease').textContent='go to the official TikTok page and look in bio🤫'}};
+$('rform').onsubmit=e=>{e.preventDefault();const v=$('rcode').value.trim().toLowerCase(),m=$('rmsg'),c=Object.prototype.hasOwnProperty.call(CODES,v)?CODES[v]:null;$('rtease').textContent='';m.className='';if(c&&used.has(v)){m.className='bad';m.textContent='Code already redeemed, you ain’t slick buddy oh pal!😭✌️'}else if(c){used.add(v);codes.push({p:c.p,left:c.n});syncCodes();m.textContent='Code applied! '+c.t+'. Your codes now give '+Math.round(codePct*100)+'% off on '+codeItems+' item'+(codeItems>1?'s':'')+'.'}else if(isBad(v)){m.textContent='Hey! That’s not a code, and it’s also not a good word. Stop it!'}else{m.textContent='That code doesn’t work. Check the spelling and try again.';$('rtease').textContent='go to the official TikTok page and look in bio🤫'}};
 
 /* ---------- TikTok page: circle reveal from the orb ---------- */
 let ttT;function showTT(on){busy(900);const t=$('tt');clearTimeout(ttT);document.body.style.overflow=on?'hidden':'';if(on){const r=orb.getBoundingClientRect();t.style.setProperty('--cx',r.left+r.width/2+'px');t.style.setProperty('--cy',r.top+r.height/2+'px');t.hidden=false;t.scrollTop=0;void t.offsetWidth;t.classList.add('show')}else if(!t.hidden){t.classList.remove('show');ttT=setTimeout(()=>t.hidden=true,650)}}
